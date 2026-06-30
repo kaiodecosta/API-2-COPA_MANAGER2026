@@ -104,15 +104,20 @@ Escolha uma opção: '''
                 limpar_tela()
         
         elif comando == 5:
-            limpar_tela()
-            print('Você deseja mesmo cadastrar uma jogador? 0 - não, 1 - sim ')
-            decisao = faixa('> ', 0, 1)
-            if decisao == 0:
-                input('Pressione Enter para retornar ao Menu.')
+            if len(selecoes_dados) == 0:
+                print('Por favor, cadastre uma seleção antes de cadastrar um jogador.')
+                input('Pressione Enter para retornar ao menu')
                 limpar_tela()
             else:
-                print('Cadastre uma jogador no formato padrão')
-                cadastrar_jogadores(jogadores_dados)
+                limpar_tela()
+                print('Você deseja mesmo cadastrar uma jogador? 0 - não, 1 - sim ')
+                decisao = faixa('> ', 0, 1)
+                if decisao == 0:
+                    input('Pressione Enter para retornar ao Menu.')
+                    limpar_tela()
+                else:
+                    print('Cadastre uma jogador no formato padrão')
+                    cadastrar_jogadores(jogadores_dados)
                 
         elif comando == 6:
             limpar_tela()
@@ -153,15 +158,20 @@ Escolha uma opção: '''
                 limpar_tela()
                 
         elif comando == 8:
-            limpar_tela()
-            print('Você deseja mesmo cadastrar uma partida? 0 - não, 1 - sim ')
-            decisao = faixa('> ', 0, 1)
-            if decisao == 0:
-                input('Pressione Enter para retornar ao Menu.')
+            if len(selecoes_dados) == 0:
+                print('Por favor, cadastre uma seleção antes de cadastrar uma partida.')
+                input('Pressione Enter para retornar ao menu')
                 limpar_tela()
             else:
-                print('Cadastre uma partida no formato padrão')
-                cadastrar_partida(partidas_dados)
+                limpar_tela()
+                print('Você deseja mesmo cadastrar uma partida? 0 - não, 1 - sim ')
+                decisao = faixa('> ', 0, 1)
+                if decisao == 0:
+                    input('Pressione Enter para retornar ao Menu.')
+                    limpar_tela()
+                else:
+                    print('Cadastre uma partida no formato padrão')
+                    cadastrar_partida(partidas_dados)
             
         elif comando == 9:
             tabela_partidas(partidas_dados)
